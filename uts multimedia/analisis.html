@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Teknis - UTS Multimedia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .nav {
+            margin-top: 30px;
+            padding: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .nav a {
+            margin: 0 10px;
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        .artifact {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Laporan Analisis Teknis Multimedia</h1>
+        <p><strong>Nama:</strong> MUHAMMAD HABIB HIDAYATULLOH</p>
+        <p><strong>NIM:</strong> 230401010097</p>
+        <p><strong>Tanggal:</strong> 14/04/2026</p>
+
+        <!-- ==================== POIN B ==================== -->
+        <h2>b. Digitalisasi Audio (Teorema Nyquist)</h2>
+        <p>
+            <strong>Spesifikasi rekaman narasi:</strong><br>
+            - Sampling rate: <strong></strong>44.100 Hz</strong><br>
+            - Bit depth: <strong>16 bit</strong><br>
+            - Channel: <strong>Mono/Stereo</strong>
+        </p>
+        <p>
+            <strong>Analisis berdasarkan Teorema Nyquist:</strong><br>
+            Teorema Nyquist menyatakan bahwa frekuensi sampling harus minimal 2 kali frekuensi maksimum sinyal 
+            agar tidak terjadi <em>aliasing</em>. Frekuensi maksimum suara manusia berkisar antara 8-10 kHz. 
+            Dengan sampling rate <strong>            - Sampling rate: <strong></strong>44.100 Hz</strong><br>
+ Hz</strong>, frekuensi maksimum yang dapat direkam adalah 
+            <strong>            - Sampling rate: <strong></strong>44.100 Hz</strong><br>
+ Hz</strong>. Nilai ini > 10 kHz, sehingga memenuhi syarat Nyquist dan 
+            menghindari aliasing (distorsi frekuensi tinggi seperti suara "s" atau "t" yang patah-patah).
+        </p>
+        <p>
+            <strong>Kesimpulan:</strong> Jika sampling rate lebih rendah dari 20 kHz, suara sibilance akan mengalami aliasing.
+            .
+        </p>
+
+        <!-- ==================== POIN C ==================== -->
+        <h2>c. Representasi Warna &amp; Chroma Subsampling</h2>
+        <p>
+            <strong>Format warna video:</strong> <strong>True Color (24-bit)</strong><br>
+            - Setiap pixel terdiri dari 3 channel: Red (8-bit), Green (8-bit), Blue (8-bit)<br>
+            - Total warna yang dapat direpresentasikan: 2<sup>24</sup> = 16.777.216 warna<br>
+            - <strong>Bukan palet</strong> karena palet (8-bit/256 warna) tidak cukup untuk video natural.
+        </p>
+        <p>
+            <strong>Chroma Subsampling (codec H.264/MPEG-4):</strong><br>
+            Berdasarkan pemeriksaan dengan <em>MediaInfo</em>, video ekspor saya menggunakan chroma subsampling 
+            <strong>4:2:0</strong>. Artinya:<br>
+            - Luminance (Y) disimpan penuh untuk setiap pixel.<br>
+            - Chrominance (Cb, Cr) hanya disimpan untuk 1/4 pixel (setiap blok 2x2 pixel).<br>
+            - Ini menghemat bandwidth hingga 50% tanpa penurunan persepsi visual yang signifikan karena mata manusia 
+              lebih sensitif terhadap kecerahan daripada warna.
+        </p>
+
+        <!-- ==================== POIN D ==================== -->
+        <h2>d. Eksperimen Kompresi (Lossless vs Lossy)</h2>
+        
+        <h3>🔹 Kompresi Lossless (ZIP/RAR)</h3>
+        <p>
+            <strong>File mentah:</strong> video_anda.mp4<br>
+            <strong>Ukuran asli:</strong> 7,066 MB<br>
+            <strong>Ukuran setelah ZIP:</strong> 7,022 MB<br>
+            <strong>Rasio kompresi:</strong> <strong>[ISI: (7,022/7,066) × 100%]</strong><br>
+            <em>Catatan:</em> Video mentah sudah terkompresi ringan, sehingga rasio lossless tidak terlalu tinggi.
+        </p>
+
+        <h3>🔹 Kompresi Lossy (JPEG dengan variasi Quality Factor)</h3>
+        <p>
+            <strong>Frame yang diuji:</strong> Screenshot frame ke-[ISI] dari video mentah (format BMP/PNG)<br>
+            <strong>Ukuran asli frame (lossless):</strong> [ISI, contoh: 5,2 MB]
+        </p>
+        
+        <table>
+            <tr>
+                <th>Quality Factor (Q)</th>
+                <th>Ukuran File (17 KB)</th>
+                <th>Rasio terhadap asli</th>
+                <th>Blocking Artifacts</th>
+            </tr>
+            <tr>
+                <td>90 (High)</td>
+                <td>124kb</td>
+                <td>729,4%</td>
+                <td>Tidak terlihat File video mentah saya ternyata sudah dalam format terkompresi (misal: MP4 dari HP). 
+Algoritma lossless seperti ZIP tidak efektif untuk data yang sudah terkompresi karena 
+menambahkan header dan struktur metadata sendiri, sehingga ukuran akhir membesar. 
+ZIP paling efektif untuk file teks atau bitmap (BMP) yang belum terkompresi.</td>
+            </tr>
+            <tr>
+                <td>50 (Medium)</td>
+                <td>83kb</td>
+                <td> 511.7%</td>
+                <td>Mulai terlihat di tepi objek</td>
+            </tr>
+            <tr>
+                <td>10 (Low)</td>
+                <td>66kb</td>
+                <td> 388,2%</td>
+                <td><strong>Parah</strong> - kotak-kotak 8x8 jelas</td>
+            </tr>
+        </table>
+
+        <div class="artifact">
+            <strong>🔍 Analisis Blocking Artifacts pada Frekuensi Spasial Tinggi:</strong><br>
+            Pada Q rendah (10), <em>blocking artifacts</em> sangat terlihat di area yang memiliki frekuensi spasial tinggi 
+            seperti rambut, tekstur kain, tepi tajam objek, atau gradasi langit. Ini terjadi karena proses kuantisasi 
+            pada algoritma DCT (Discrete Cosine Transform) JPEG membuang koefisien frekuensi tinggi secara agresif, 
+            menyebabkan diskontinuitas pada batas blok 8×8 pixel.
+        </div>
+
+        <!-- ==================== POIN E ==================== -->
+        <h2>e. Analisis Algoritma (Kamus vs Statistik)</h2>
+        <p>
+            <strong>Opini untuk konten proyek saya:</strong>
+        </p>
+        <p>
+            Proyek saya berupa video pendek dengan <strong>scene natural (wajah, latar belakang foto nyata)</strong>. 
+            Dalam kasus ini, <strong>algoritma berbasis statistik (seperti Huffman pada JPEG/MPEG)</strong> lebih tepat karena:
+            <ul>
+                <li>Distribusi warna tidak berulang secara periodik.</li>
+                <li>Nilai pixel cenderung bervariasi dan tidak memiliki pola berulang yang panjang.</li>
+                <li>Huffman mengkodekan simbol berdasarkan probabilitas kemunculan, efisien untuk data natural.</li>
+            </ul>
+        </p>
+        <p>
+            Sebaliknya, <strong>algoritma berbasis kamus (LZW pada GIF)</strong> lebih cocok untuk konten dengan:
+            <ul>
+                <li>Grafis sederhana (logo, ikon, diagram, teks).</li>
+                <li>Area <em>flat color</em> yang luas dengan pola berulang.</li>
+                <li>Animasi kartun dengan warna terbatas.</li>
+            </ul>
+        </p>
+        <p>
+            <strong>Kesimpulan:</strong> Untuk proyek video natural saya, saya memilih pendekatan statistik (Huffman) seperti 
+            yang diimplementasikan pada codec H.264. Jika proyek berupa animasi GIF dengan warna flat, LZW akan lebih unggul.
+        </p>
+
+        <!-- ==================== LINK PRESENTASI ==================== -->
+        <h2>🎥 Video Presentasi</h2>
+        <p>
+            Link video presentasi projek UTS: <br>
+            <a href="https://youtu.be/0FScbvFoI4Q" target="_blank">
+                [ISI LINK VIDEO PRESENTASI ANDA]
+            </a>
+            <br><em>Pastikan akses publik (Anyone with the link can view).</em>
+        </p>
+
+        <!-- ==================== NAVIGASI ==================== -->
+        <div class="nav">
+            <a href="video.html">🎬 Kembali ke Video</a>
+        </div>
+
+        <div class="footer">
+            Laporan ini dibuat untuk memenuhi tugas UTS Mata Kuliah Multimedia<br>
+            Dilarang copy-paste tanpa data  eksperimen sendiri by muhammad habib hidayatulloh.
+        </div>
+    </div>
+</body>
+</html>
